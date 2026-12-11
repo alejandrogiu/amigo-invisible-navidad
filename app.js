@@ -91,18 +91,18 @@
 
   async function ruleta(el, nombreFinal, otros) {
     const pool = otros.length ? otros : ["…"];
-    const pasos = 22;
+    const pasos = 14; // ~1,3 s en total
+    el.classList.add("girando");
     for (let i = 0; i < pasos; i++) {
       el.textContent = pool[Math.floor(Math.random() * pool.length)];
-      await espera(50 + i * i * 0.9);
+      await espera(55 + i * 6);
     }
+    el.classList.remove("girando");
     el.textContent = nombreFinal;
     el.classList.add("listo");
   }
 
   const frases = [
-    "Consultando a los duendes…",
-    "Revisando la lista dos veces…",
     "Buscando tu nombre en el sorteo…",
     "Ya casi…",
   ];
@@ -144,23 +144,29 @@
     velocidadNieve = 2.5;
 
     for (let i = 0; i < frases.length; i++) {
-      msg.style.opacity = 0; await espera(250);
+      msg.style.opacity = 0; await espera(200);
       msg.textContent = frases[i]; msg.style.opacity = 1;
       if (i === frases.length - 1) { regalo.classList.remove("tiembla"); regalo.classList.add("tiembla-fuerte"); }
-      await espera(1300);
+      await espera(900);
     }
     msg.style.opacity = 0;
     regalo.classList.remove("tiembla-fuerte");
     regalo.classList.add("abierto");
-    await espera(900);
+    await espera(700);
 
     $("saludo").textContent = `Hola, ${resultado.para}:`;
     const nombre = $("nombre-amigo");
     nombre.textContent = ""; nombre.classList.remove("listo");
+    const seccion = $("paso-revelacion");
+    const frase = $("frase");
+    seccion.classList.remove("revelado");
+    frase.textContent = "Sorteando…";
     mostrar("paso-revelacion");
     velocidadNieve = 1;
-    await espera(700);
+    await espera(400);
     await ruleta(nombre, resultado.amigo, SORTEO.nombres.filter((n) => n !== resultado.para && n !== resultado.amigo));
+    frase.textContent = "te toca regalarle a…";
+    seccion.classList.add("revelado");
     confeti();
   });
 
@@ -171,7 +177,9 @@
 
   $("btn-cerrar").addEventListener("click", () => {
     $("nombre-amigo").textContent = "";
+    $("nombre-amigo").classList.remove("listo", "girando");
     $("saludo").textContent = "";
+    $("paso-revelacion").classList.remove("revelado");
     mostrar("paso-codigo");
     $("regalo").className = "regalo";
   });

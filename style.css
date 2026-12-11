@@ -169,7 +169,16 @@ button.secundario {
   color: var(--oro); text-shadow: 0 0 40px rgba(242, 193, 78, .55);
   min-height: 1.1em; word-break: break-word;
 }
-.nombre-amigo.listo { animation: latido 1.6s ease-in-out infinite; }
+/* Mientras gira, los nombres se ven apagados y borrosos: así nadie cree que ya salió */
+.nombre-amigo.girando { color: var(--texto-suave); opacity: .4; filter: blur(3px); text-shadow: none; }
+.nombre-amigo.listo { animation: aparecer .55s cubic-bezier(.2, 1.5, .4, 1), latido 1.6s ease-in-out .55s infinite; }
+@keyframes aparecer { from { transform: scale(.5); opacity: 0; } }
+.despues { opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .5s .25s, transform .5s .25s, visibility 0s .75s; }
+.revelado .despues { opacity: 1; visibility: visible; transform: none; transition-delay: .25s, .25s, 0s; }
+.confirmacion {
+  display: inline-block; margin: 1.2rem 0 0; padding: .45rem 1.1rem; border-radius: 999px;
+  background: var(--oro); color: #3a2400; font-weight: 600; font-size: 1.05rem;
+}
 @keyframes latido { 50% { transform: scale(1.04); text-shadow: 0 0 60px rgba(242, 193, 78, .8); } }
 .secreto { color: var(--texto-suave); margin-top: 1.6rem; }
 
