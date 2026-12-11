@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Amigo Invisible · Navidad 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="nieve" aria-hidden="true"></canvas>
+  <div class="luces" aria-hidden="true"></div>
+
+  <main>
+    <!-- Paso 1: código -->
+    <section id="paso-codigo" class="paso visible">
+      <p class="antetitulo">Navidad 2026</p>
+      <h1>Amigo <em>Invisible</em></h1>
+      <p class="tope">🎁 Regalos de hasta <strong>$35.000</strong></p>
+      <p class="bajada">Escribí el código que te llegó por mail. Solo tu código abre tu regalo.</p>
+
+      <form id="form-codigo" autocomplete="off">
+        <label for="codigo" class="sr-only">Tu código</label>
+        <input id="codigo" name="codigo" type="text" inputmode="text" autocapitalize="characters"
+               spellcheck="false" placeholder="XXXX-XXXX-XXXX" maxlength="20" required>
+        <button type="submit" id="btn-abrir">Abrir mi regalo</button>
+      </form>
+      <p id="error" class="error" role="alert"></p>
+    </section>
+
+    <!-- Paso 2: suspenso -->
+    <section id="paso-suspenso" class="paso" aria-live="polite">
+      <div class="regalo" id="regalo" aria-hidden="true">
+        <div class="tapa"><div class="moño"><span></span><span></span></div></div>
+        <div class="caja"></div>
+        <div class="brillo"></div>
+      </div>
+      <p id="mensaje-suspenso" class="mensaje-suspenso"></p>
+    </section>
+
+    <!-- Paso 3: revelación -->
+    <section id="paso-revelacion" class="paso" aria-live="polite">
+      <p class="saludo" id="saludo"></p>
+      <p class="frase">tu amigo invisible es…</p>
+      <h2 id="nombre-amigo" class="nombre-amigo"></h2>
+      <p class="tope tope-chico">Regalo de hasta <strong>$35.000</strong></p>
+      <p class="secreto">Shhh. Que quede entre vos y Papá Noel. 🤫</p>
+      <button type="button" id="btn-cerrar" class="secundario">Cerrar y ocultar</button>
+    </section>
+  </main>
+
+  <footer>Hecho con cariño para esta Navidad · Los resultados están cifrados: ni siquiera esta página sabe a quién le tocó cada uno.</footer>
+
+  <script src="datos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
