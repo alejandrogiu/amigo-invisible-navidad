@@ -103,8 +103,8 @@
   const frases = [
     "Consultando a los duendes…",
     "Revisando la lista dos veces…",
-    "Desatando el moño…",
-    "Algo se mueve adentro…",
+    "Buscando tu nombre en el sorteo…",
+    "Ya casi…",
   ];
 
   const form = $("form-codigo");
@@ -130,7 +130,7 @@
     $("btn-abrir").disabled = false;
 
     if (!resultado) {
-      error.textContent = "Ese código no abre ningún regalo. Revisalo y probá de nuevo.";
+      error.textContent = "Ese código no aparece en el sorteo. Revisalo y probá de nuevo.";
       form.classList.remove("sacudir"); void form.offsetWidth; form.classList.add("sacudir");
       return;
     }

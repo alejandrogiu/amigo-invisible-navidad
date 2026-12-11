@@ -20,13 +20,13 @@
       <p class="antetitulo">Navidad 2026</p>
       <h1>Amigo <em>Invisible</em></h1>
       <p class="tope">🎁 Regalos de hasta <strong>$35.000</strong></p>
-      <p class="bajada">Escribí el código que te llegó por mail. Solo tu código abre tu regalo.</p>
+      <p class="bajada">Escribí el código que te llegó por mail y descubrí a quién le tenés que regalar. Cada código funciona solo para su dueño.</p>
 
       <form id="form-codigo" autocomplete="off">
         <label for="codigo" class="sr-only">Tu código</label>
         <input id="codigo" name="codigo" type="text" inputmode="text" autocapitalize="characters"
                spellcheck="false" placeholder="XXXX-XXXX-XXXX" maxlength="20" required>
-        <button type="submit" id="btn-abrir">Abrir mi regalo</button>
+        <button type="submit" id="btn-abrir">Descubrir a quién le regalo</button>
       </form>
       <p id="error" class="error" role="alert"></p>
     </section>
@@ -44,10 +44,10 @@
     <!-- Paso 3: revelación -->
     <section id="paso-revelacion" class="paso" aria-live="polite">
       <p class="saludo" id="saludo"></p>
-      <p class="frase">tu amigo invisible es…</p>
+      <p class="frase">te toca regalarle a…</p>
       <h2 id="nombre-amigo" class="nombre-amigo"></h2>
-      <p class="tope tope-chico">Regalo de hasta <strong>$35.000</strong></p>
-      <p class="secreto">Shhh. Que quede entre vos y Papá Noel. 🤫</p>
+      <p class="tope tope-chico">Tu regalo para esta persona: hasta <strong>$35.000</strong></p>
+      <p class="secreto">Shhh. Que no se entere nadie, y menos esta persona. 🤫</p>
       <button type="button" id="btn-cerrar" class="secundario">Cerrar y ocultar</button>
     </section>
   </main>
